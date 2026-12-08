@@ -131,5 +131,7 @@ D[FOOT] = "© 2026 Mortgage Bridge Pty Ltd ABN 66 700 684 519。为悉尼多元�
 tail = re.sub(r"const I18N = \{.*?\};", lambda m: "const I18N = " + json.dumps(D, ensure_ascii=False) + ";", tail, count=1, flags=re.S)
 tail = tail.replace('<script src="forms.js"></script>', '<script src="forms.js"></script>\n' + CALC.strip())
 html = head + '<main class="max-w-4xl mx-auto px-5 md:px-10 py-10 md:py-14">\n' + BODY + "\n" + tail
+from nap import patch as nap_patch
+html = nap_patch(html)
 (ROOT / "construction-loan-calculator.html").write_text(html, encoding="utf-8")
 print("untranslated:", check_i18n(html, D) or "none")

@@ -7,6 +7,9 @@ translation, so the i18n dictionary can't drift from the copy. check_i18n()
 from build_article reports anything left untranslated.
 
 Run:  python3 _tools/build_pages.py
+
+⚠ join-the-team.html also carries JobPosting markup added by hand (commit 62033a2) that this script
+does not produce. Port it here before regenerating that page, or it will be lost.
 """
 import json
 from pathlib import Path
@@ -167,6 +170,8 @@ def page(slug, title, desc, ld, body, cta, cta_href, disclaimer):
                           f_partner=T("Partner With Us", "合作伙伴"),
                           copy=T("© 2026 Mortgage Bridge. St Leonards, Sydney NSW.", "© 2026 Mortgage Bridge。悉尼 St Leonards。"),
                           dict=json.dumps(I18N, ensure_ascii=False)))
+    from nap import patch as nap_patch  # same phone/address as the Business Profile
+    html = nap_patch(html)
     (OUT / f"{slug}.html").write_text(html, encoding="utf-8")
     miss = check_i18n(html, I18N)
     print(f"{slug}.html  untranslated: {miss or 'none'}")

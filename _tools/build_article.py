@@ -232,6 +232,8 @@ def build(spec):
                              dict=json.dumps(spec["i18n"], ensure_ascii=False)))
 
     html = "\n".join(parts)
+    from nap import patch as nap_patch  # same phone/address as the Business Profile
+    html = nap_patch(html)
     path = OUT / f"{slug}.html"
     path.write_text(html, encoding="utf-8")
 
